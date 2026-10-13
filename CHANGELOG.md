@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.0] - 2026-10-13
+
+### Added
+- Separate preview ZIP for Java 26.4 Snapshots 1–4, capped at data pack format 124.0.
+- Explicit snapshot format checks, including Snapshot 2's minor format 122.1.
+- Snapshot recipes compared with the furnace and smoker recipes in all four vanilla client archives.
+
+Stable Java compatibility remains 1.13–26.3, and the eleven stable ZIPs are unchanged.
+This is a compatibility-only update with unchanged recipes. Snapshot schemas and
+metadata were verified; snapshot gameplay has not been manually tested.
+
 ## [1.0.0] - 2026-09-21
 
 ### Added

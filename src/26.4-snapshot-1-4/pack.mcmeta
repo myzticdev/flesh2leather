@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "min_format": [122, 0],
+    "max_format": [124, 0],
+    "description": "Flesh2Leather by myzticdev - Smelt rotten flesh into leather."
+  }
+}

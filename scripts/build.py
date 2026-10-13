@@ -84,7 +84,25 @@ def check_pack(files, target):
     pack = meta['pack']
     fmt = target['pack_format']
     require(type(fmt) is int and fmt > 0, 'Invalid target format')
-    require(pack['pack_format'] == fmt, 'Target and metadata format mismatch')
+    snapshots = target.get('snapshot_formats')
+    if snapshots is not None:
+        require(not target['modern'] and isinstance(snapshots, dict) and snapshots,
+                'Invalid snapshot target')
+        for version, version_format in snapshots.items():
+            require(re.match(r'^[0-9]+\.[0-9]+-snapshot-[1-9][0-9]*\Z', version),
+                    'Invalid snapshot version name')
+            require(isinstance(version_format, list) and len(version_format) == 2
+                    and all(type(number) is int and number >= 0 for number in version_format),
+                    'Snapshot formats must specify major and minor versions')
+        minimum = min(snapshots.values())
+        maximum = max(snapshots.values())
+        require(fmt == minimum[0] and fmt >= 82, 'Invalid snapshot minimum format')
+        require(set(meta) == {'pack'} and set(pack) == {'description', 'min_format', 'max_format'},
+                'Snapshot pack must use only current metadata fields')
+        require(pack['min_format'] == minimum and pack['max_format'] == maximum,
+                'Snapshot metadata must match the exact reviewed range')
+    else:
+        require(pack['pack_format'] == fmt, 'Target and metadata format mismatch')
     require(pack['description'] == 'Flesh2Leather by myzticdev - Smelt rotten flesh into leather.',
             'Unexpected description')
     expected = {'pack.mcmeta', 'pack.png', 'README.txt'}
@@ -127,6 +145,10 @@ def check_pack(files, target):
                                       if name.startswith(prefix)})
             for path, smoking in recipe_paths('', version).items():
                 check_recipe(parse(effective[path]), version, smoking)
+    elif snapshots is not None:
+        for version_format in snapshots.values():
+            for path, smoking in recipe_paths('', version_format[0]).items():
+                check_recipe(parse(files[path]), version_format[0], smoking)
     else:
         require(set(meta) == {'pack'} and set(pack) == {'pack_format', 'description'},
                 'Legacy pack must use single-format metadata')
@@ -138,7 +160,8 @@ def build():
     require(isinstance(targets, list) and targets, 'Missing release targets')
     names = [target['range'] for target in targets]
     require(len(names) == len(set(names)), 'Duplicate release targets')
-    require(all(re.match(r'^[0-9.x-]+\Z', name) for name in names), 'Unsafe target path')
+    require(all(re.match(r'^[0-9]+(?:\.[0-9x]+)*(?:-(?:[0-9]+(?:\.[0-9x]+)*|snapshot-[1-9][0-9]*-[1-9][0-9]*))?\Z',
+                         name) for name in names), 'Unsafe target path')
     require(sum(target['modern'] is True for target in targets) == 1, 'Exactly one modern release required')
     require({path.name for path in SRC.iterdir()} == set(names) | {'targets.json', 'pack.png'},
             'Unlisted source content')

@@ -53,5 +53,16 @@
     "range": "1.20.2-26.3",
     "pack_format": 18,
     "modern": true
+  },
+  {
+    "range": "26.4-snapshot-1-4",
+    "pack_format": 122,
+    "modern": false,
+    "snapshot_formats": {
+      "26.4-snapshot-1": [122, 0],
+      "26.4-snapshot-2": [122, 1],
+      "26.4-snapshot-3": [123, 0],
+      "26.4-snapshot-4": [124, 0]
+    }
   }
 ]

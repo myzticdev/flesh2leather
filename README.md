@@ -29,6 +29,7 @@ Something broken? [Open an issue](https://github.com/myzticdev/flesh2leather/iss
 
 | Minecraft Java | Download |
 | --- | --- |
+| 26.4 Snapshots 1–4 | `Flesh2Leather-26.4-snapshot-1-4.zip` (snapshot preview) |
 | 1.20.2 – 26.3 | `Flesh2Leather-1.20.2-26.3.zip` |
 | 1.20 – 1.20.1 | `Flesh2Leather-1.20-1.20.1.zip` |
 | 1.19.4 | `Flesh2Leather-1.19.4.zip` |
@@ -41,8 +42,23 @@ Something broken? [Open an issue](https://github.com/myzticdev/flesh2leather/iss
 | 1.14 – 1.14.4 | `Flesh2Leather-1.14.x.zip` |
 | 1.13 – 1.13.2 | `Flesh2Leather-1.13.x.zip` (furnace only) |
 
-26.3 is the official version name (no `1.` prefix). Snapshots are not promised.  
+26.3 is the official version name (no `1.` prefix) and remains the latest stable
+Java release checked on October 13, 2026.
 Prefer the [site download table](https://mc.myztic.dev/projects/flesh2leather/#downloads) if you just want the right file quickly.
+
+### Snapshot preview
+
+Version 1.1.0 includes `Flesh2Leather-26.4-snapshot-1-4.zip` for
+**26.4 Snapshots 1–4 only**. It uses formats 122.0–124.0 and includes the icon
+and both recipes, unchanged from the 26.3 recipe structure.
+Its schemas have been compared with the four vanilla client archives;
+**snapshot gameplay has not been manually tested**. It does not claim support for
+future snapshots or the final 26.4 release.
+
+Use this preview by itself in a fresh snapshot test world. Check one rotten flesh
+produces one leather in a furnace (10 seconds) and smoker (5 seconds) with coal.
+Run the check in each of the four snapshots before marking them tested.
+See the [snapshot compatibility record](docs/compatibility-26.4-snapshots.md).
 
 Pack format notes and validation details for maintainers are below.
 
@@ -74,6 +90,7 @@ Pack format notes and validation details for maintainers are below.
 | `1.19.4` | 1.19.4 | 12 |
 | `1.20-1.20.1` | 1.20–1.20.1 | 15 |
 | `1.20.2-26.3` | 1.20.2–26.3 | 18–121.0 |
+| `26.4-snapshot-1-4` (preview) | 26.4 Snapshots 1–4 | 122.0–124.0 |
 
 Validation checks JSON, metadata, recipe schemas, effective overlay selection, and archive structure. Manual furnace and smoker checks have been reported successful on representative releases through 26.3, including the modern overlay transitions. This is not an exhaustive test of every supported patch or modded environment; automated validation does not run Minecraft gameplay tests.
 
@@ -97,8 +114,9 @@ The shared project icon is `src/pack.png`. Every datapack ZIP includes it at
 the archive root as `pack.png`; use this same image for project listings.
 `dist/` is ignored by Git and contains only these reproducible outputs:
 
-- Eleven `Flesh2Leather-<range>.zip` files matching the table above.
-- `SHA256SUMS.txt`, covering the eleven individual ZIPs.
+- Eleven stable `Flesh2Leather-<range>.zip` files matching the table above.
+- `Flesh2Leather-26.4-snapshot-1-4.zip`, the separate snapshot preview.
+- `SHA256SUMS.txt`, covering all twelve individual ZIPs.
 - `Flesh2Leather-myzticdev-All-Versions.zip`, containing those ZIPs and checksums.
 
 Never edit `dist/` files. Edit source and rebuild.
@@ -110,8 +128,12 @@ checks before building. Minecraft 1.13 requires the plain `smelting` serializer;
 
 ### Maintaining compatibility
 
-Before adding a release, check its official technical changelog and test the pack
-in that version: enable/reload without recipe errors, then verify one leather per
+The project aims to support the latest published Java release and snapshot.
+Before adding support, check Mojang's version manifest, official technical
+changelog, and vanilla recipe data. Compatibility-only updates may ship after
+schema, metadata, archive, and regression checks pass if recipe behavior is
+unchanged. Document which checks ran; do not imply manual gameplay testing.
+For gameplay checks, enable/reload without errors and verify one leather per
 rotten flesh, furnace/smoker timing, and no unrelated recipes.
 
 For a legacy split, copy the closest pack under `src/`, update its `pack.mcmeta`
@@ -128,6 +150,12 @@ ingredients (57), and revised smoker timing (121). The old `supported_formats`
 range ends at 81; `min_format`/`max_format` cover 18.0–121.0. Update this table and
 the changelog after checking boundaries. Do not extend the range speculatively.
 
+Snapshot previews have their own source folder and a `snapshot_formats` mapping
+in `src/targets.json`. Record every reviewed snapshot's exact major/minor format
+and set `min_format`/`max_format` to the mapping's precise bounds. Use only the
+current metadata fields for these packs. Review vanilla recipes and validate
+each new snapshot before adding support; do not widen the stable pack for them.
+
 Technical references: [multi-version packs](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-20-2),
 [result stacks](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-20-5),
 [directory names](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21),
@@ -138,7 +166,9 @@ Technical references: [multi-version packs](https://www.minecraft.net/en-us/arti
 ### Release
 
 Pushes and pull requests run `.github/workflows/ci.yml` and retain build artifacts.
-After validation and in-game checks, add a dated `CHANGELOG.md` entry, commit the
+After the required validation, add a dated `CHANGELOG.md` entry, commit the
 source, and push a `vMAJOR.MINOR.PATCH` tag (for example `v1.0.0`).
 `.github/workflows/release.yml` runs the same build, requires a matching changelog
-entry, and publishes all thirteen files with that entry as release notes.
+entry, and publishes all fourteen files with that entry as release notes.
+For compatibility-only updates, manual snapshot gameplay checks are recommended
+but do not block publication. Report any issues with the exact game version and ZIP.
