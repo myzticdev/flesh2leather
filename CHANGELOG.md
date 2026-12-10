@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.0] - 2026-12-10
+
+### Added
+- Stable Java 26.4 support in `Flesh2Leather-1.20.2-26.4.zip`.
+- Extend the modern pack and its furnace and smoker recipe overlay through data pack format 129.0.
+
+Verified on a vanilla Java 26.4 server that the pack loads and both the furnace
+and smoker turn one rotten flesh into one leather.
+
 ## [1.1.0] - 2026-10-13
 
 ### Added

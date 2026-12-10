@@ -30,7 +30,7 @@ Something broken? [Open an issue](https://github.com/myzticdev/flesh2leather/iss
 | Minecraft Java | Download |
 | --- | --- |
 | 26.4 Snapshots 1–4 | `Flesh2Leather-26.4-snapshot-1-4.zip` (snapshot preview) |
-| 1.20.2 – 26.3 | `Flesh2Leather-1.20.2-26.3.zip` |
+| 1.20.2 – 26.4 | `Flesh2Leather-1.20.2-26.4.zip` |
 | 1.20 – 1.20.1 | `Flesh2Leather-1.20-1.20.1.zip` |
 | 1.19.4 | `Flesh2Leather-1.19.4.zip` |
 | 1.19 – 1.19.3 | `Flesh2Leather-1.19-1.19.3.zip` |
@@ -42,8 +42,7 @@ Something broken? [Open an issue](https://github.com/myzticdev/flesh2leather/iss
 | 1.14 – 1.14.4 | `Flesh2Leather-1.14.x.zip` |
 | 1.13 – 1.13.2 | `Flesh2Leather-1.13.x.zip` (furnace only) |
 
-26.3 is the official version name (no `1.` prefix) and remains the latest stable
-Java release checked on October 13, 2026.
+For the final Java 26.4 release, use the stable `Flesh2Leather-1.20.2-26.4.zip`.
 Prefer the [site download table](https://mc.myztic.dev/projects/flesh2leather/#downloads) if you just want the right file quickly.
 
 ### Snapshot preview
@@ -89,10 +88,10 @@ Pack format notes and validation details for maintainers are below.
 | `1.19-1.19.3` | 1.19–1.19.3 | 10 |
 | `1.19.4` | 1.19.4 | 12 |
 | `1.20-1.20.1` | 1.20–1.20.1 | 15 |
-| `1.20.2-26.3` | 1.20.2–26.3 | 18–121.0 |
+| `1.20.2-26.4` | 1.20.2–26.4 | 18–129.0 |
 | `26.4-snapshot-1-4` (preview) | 26.4 Snapshots 1–4 | 122.0–124.0 |
 
-Validation checks JSON, metadata, recipe schemas, effective overlay selection, and archive structure. Manual furnace and smoker checks have been reported successful on representative releases through 26.3, including the modern overlay transitions. This is not an exhaustive test of every supported patch or modded environment; automated validation does not run Minecraft gameplay tests.
+Validation checks JSON, metadata, recipe schemas, effective overlay selection, and archive structure. Manual furnace and smoker checks have been reported successful on representative releases through 26.3, including the modern overlay transitions. Both recipes were also checked on a vanilla Java 26.4 server after reloading the pack. These checks cover representative versions and do not cover modded environments.
 
 ### Build
 
@@ -147,7 +146,7 @@ recipe syntax, directory layout, or cooking behavior changes. Keep both old and
 new metadata representations consistent and cap the range at the checked release.
 Current overlays cover result stacks (41), singular recipe paths (48), simplified
 ingredients (57), and revised smoker timing (121). The old `supported_formats`
-range ends at 81; `min_format`/`max_format` cover 18.0–121.0. Update this table and
+range ends at 81; `min_format`/`max_format` cover 18.0–129.0. Update this table and
 the changelog after checking boundaries. Do not extend the range speculatively.
 
 Snapshot previews have their own source folder and a `snapshot_formats` mapping
@@ -161,7 +160,8 @@ Technical references: [multi-version packs](https://www.minecraft.net/en-us/arti
 [directory names](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21),
 [ingredients](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-2),
 [pack metadata](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-9),
-[26.3 cooking recipes](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3).
+[26.3 cooking recipes](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3),
+[26.4 data pack format](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4).
 
 ### Release
 

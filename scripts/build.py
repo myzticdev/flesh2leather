@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'src'
 DIST = ROOT / 'dist'
 MASTER = 'Flesh2Leather-myzticdev-All-Versions.zip'
+MODERN_MAX_FORMAT = 129
 
 
 def require(condition, message):
@@ -117,9 +118,9 @@ def check_pack(files, target):
                 'Unexpected pack fields')
         require(pack['supported_formats'] == {'min_inclusive': 18, 'max_inclusive': 81},
                 'Invalid old-format range')
-        require(pack['min_format'] == [18, 0] and pack['max_format'] == [121, 0],
+        require(pack['min_format'] == [18, 0] and pack['max_format'] == [MODERN_MAX_FORMAT, 0],
                 'Invalid modern compatibility range')
-        bounds = [(41, 47), (48, 56), (57, 120), (121, 121)]
+        bounds = [(41, 47), (48, 56), (57, 120), (121, MODERN_MAX_FORMAT)]
         entries = meta['overlays']['entries']
         require(len(entries) == len(bounds), 'Missing or extra overlays')
         for entry, (low, high) in zip(entries, bounds):
@@ -130,13 +131,13 @@ def check_pack(files, target):
             old_range = low if low == high else {'min_inclusive': low, 'max_inclusive': high}
             require(entry['formats'] == old_range, 'Invalid overlay legacy range')
             require(entry['min_format'] == [low, 0], 'Invalid overlay minimum')
-            require(entry['max_format'] == [high, 0 if high == 121 else 2147483647],
+            require(entry['max_format'] == [high, 0 if high == MODERN_MAX_FORMAT else 2147483647],
                     'Invalid overlay maximum')
             paths = recipe_paths(directory + '/', low)
             for path, smoking in paths.items():
                 check_recipe(parse(files[path]), low, smoking)
             expected.update(paths)
-        for version in range(18, 122):
+        for version in range(18, MODERN_MAX_FORMAT + 1):
             effective = dict(files)
             for entry, (low, high) in zip(entries, bounds):
                 if low <= version <= high:

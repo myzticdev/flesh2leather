@@ -1,5 +1,5 @@
 Flesh2Leather by myzticdev
-File: Flesh2Leather-1.20.2-26.3.zip
+File: Flesh2Leather-1.20.2-26.4.zip
 
 1 Rotten Flesh -> 1 Leather
 Furnace: supported
