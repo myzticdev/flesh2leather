@@ -10,7 +10,7 @@
       0
     ],
     "max_format": [
-      121,
+      129,
       0
     ],
     "description": "Flesh2Leather by myzticdev - Smelt rotten flesh into leather."
@@ -64,13 +64,16 @@
       },
       {
         "directory": "overlay_26_3",
-        "formats": 121,
+        "formats": {
+          "min_inclusive": 121,
+          "max_inclusive": 129
+        },
         "min_format": [
           121,
           0
         ],
         "max_format": [
-          121,
+          129,
           0
         ]
       }
